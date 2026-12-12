@@ -1,0 +1,12 @@
+
+### Получить список мест
+GET http://localhost:5282/api/seats
+
+### Забронировать место №3
+POST http://localhost:5282/api/seats/3/book
+
+### Проверить повторное бронирование
+POST http://localhost:5282/api/seats/3/book
+
+### Попробовать забронировать несуществующее место
+POST http://localhost:5282/api/seats/9/book
