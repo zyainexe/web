@@ -1,0 +1,45 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #111827;
+    color: #f9fafb;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+
+.movie, fieldset {
+    background-color: #1f2937;
+    border: 1px solid #64748b;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 0 0 20px;
+}
+
+.screen {
+    background-color: #bae6fd;
+    color: #111827;
+    text-align: center;
+    padding: 8px;
+    border-radius: 6px;
+}
+
+label {
+    margin-right: 12px;
+}
+
+input {
+    accent-color: #38bdf8;
+}
+
+button {
+    background-color: #bae6fd;
+    color: #111827;
+    font: inherit;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+}
+
+button:disabled {
+    opacity: 0.55;
+}
