@@ -1,0 +1,43 @@
+dock<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Кинотеатр</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Кинотеатр</h1>
+
+    <section class="movie">
+        <h2>Интерстеллар</h2>
+        <p>Фантастика · 2014</p>
+        <p>Сеанс в 18:30 · Зал 1</p>
+    </section>
+
+    <fieldset id="seats" disabled>
+        <legend>Выбор места</legend>
+        <p class="screen">Экран</p>
+
+        <p>
+            Ряд 1:
+            <label><input type="radio" name="seat" value="1"> 1</label>
+            <label><input type="radio" name="seat" value="2"> 2</label>
+            <label><input type="radio" name="seat" value="3"> 3</label>
+        </p>
+
+        <p>
+            Ряд 2:
+            <label><input type="radio" name="seat" value="4"> 4</label>
+            <label><input type="radio" name="seat" value="5"> 5</label>
+            <label><input type="radio" name="seat" value="6"> 6</label>
+        </p>
+
+        <p>Занятые места недоступны для выбора.</p>
+    </fieldset>
+
+    <p id="seat-message" role="status">Выберите свободное место.</p>
+    <button type="button" id="confirm-seat" disabled>Подтвердить выбор</button>
+    <script src="script.js"></script>
+</body>
+</html>

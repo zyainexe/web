@@ -1,0 +1,42 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: cinema
+      MYSQL_USER: cinema_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:-cinema_local}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - cinema_data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-seats.sql:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u $$MYSQL_USER cinema -e 'SELECT number FROM seats LIMIT 1'"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+      start_period: 30s
+  api:
+    build: ./api
+    environment:
+      ConnectionStrings__Cinema: "Server=db;Database=cinema;User ID=cinema_app;Password=${DB_PASSWORD:-cinema_local}"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [frontend, backend]
+  gateway:
+    build: ./client
+    depends_on: [api]
+    ports:
+      - "127.0.0.1:8081:80"
+    networks: [frontend]
+
+volumes:
+  cinema_data:
+
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true
